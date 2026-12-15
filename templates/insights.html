@@ -1,0 +1,21 @@
+{% extends "base.html" %}
+{% block title %}Model insights{% endblock %}
+{% block content %}
+<section class="panel wide"><div class="eyebrow">Model insights</div>
+<h2>How the model works</h2>
+<p>A linear support vector machine (SVM) uses six interest ratings and 14 subject ratings to classify occupations into eight fields. It learns to distinguish each pair of fields, then combines their votes.</p>
+<div class="grid note">
+{% for label,value in [('Test accuracy',m.accuracy),('Rounded inputs',m.rounded_accuracy),('Macro F1',m['macro avg']['f1-score'])] %}
+<div><strong>{{'%.2f'|format(value*100)}}%</strong><br>{{label}}</div>{% endfor %}</div>
+<p>We trained on {{m.train_size}} occupations and tested on {{m.test_size}}. The SVM classified 75 correctly, compared with 60 for the original 12-input tree. Rounding test ratings to whole numbers like the quiz gave 71 correct answers.</p>
+<p>These scores measure occupation classification. We haven’t tested whether the recommendations predict student outcomes.</p>
+<h3>Five-fold validation · 20 inputs</h3>
+{% for row in rows %}
+<div class="bar"><span>{{row.model}}</span><progress max="1" value="{{row.cv_accuracy}}"></progress>{{'%.2f'|format(row.cv_accuracy*100)}}%</div>
+{% endfor %}
+<p>We compared models on the training folds, selected the highest mean accuracy and checked it on the original test split.</p>
+{% for name,title in [('confusion_matrix','Test predictions by field'),('feature_importance','Feature importance'),('decision_tree','Original Decision Tree baseline')] %}
+<details><summary>{{title}}</summary><a href="/static/graphs/{{name}}.png"><img src="/static/graphs/{{name}}.png" alt="{{title}}"></a></details>
+{% endfor %}
+<p id="source">CareerCompass adapts interest and knowledge ratings from the <a href="https://www.onetcenter.org/database.html">O*NET® 31.1 Database</a> by USDOL/ETA under <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a>. We rescaled ratings and grouped US occupations. USDOL/ETA has not approved, endorsed, or tested these changes. O*NET® is a trademark of USDOL/ETA.</p></section>
+{% endblock %}

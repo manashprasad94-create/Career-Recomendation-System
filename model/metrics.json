@@ -1,0 +1,101 @@
+{
+  "Architecture and engineering": {
+    "precision": 0.7333333333333333,
+    "recall": 1.0,
+    "f1-score": 0.8461538461538461,
+    "support": 11.0
+  },
+  "Arts, media and sports": {
+    "precision": 0.875,
+    "recall": 0.875,
+    "f1-score": 0.875,
+    "support": 8.0
+  },
+  "Business and finance": {
+    "precision": 0.8,
+    "recall": 0.8888888888888888,
+    "f1-score": 0.8421052631578947,
+    "support": 9.0
+  },
+  "Computing and maths": {
+    "precision": 1.0,
+    "recall": 1.0,
+    "f1-score": 1.0,
+    "support": 7.0
+  },
+  "Education and libraries": {
+    "precision": 1.0,
+    "recall": 0.9230769230769231,
+    "f1-score": 0.96,
+    "support": 13.0
+  },
+  "Healthcare": {
+    "precision": 0.9130434782608695,
+    "recall": 1.0,
+    "f1-score": 0.9545454545454546,
+    "support": 21.0
+  },
+  "Natural and social sciences": {
+    "precision": 0.875,
+    "recall": 0.5833333333333334,
+    "f1-score": 0.7,
+    "support": 12.0
+  },
+  "Sales": {
+    "precision": 1.0,
+    "recall": 0.5,
+    "f1-score": 0.6666666666666666,
+    "support": 4.0
+  },
+  "accuracy": 0.8823529411764706,
+  "macro avg": {
+    "precision": 0.8995471014492753,
+    "recall": 0.8462873931623931,
+    "f1-score": 0.8555589038154827,
+    "support": 85.0
+  },
+  "weighted avg": {
+    "precision": 0.8934185848252345,
+    "recall": 0.8823529411764706,
+    "f1-score": 0.8762207163321715,
+    "support": 85.0
+  },
+  "train_size": 337,
+  "test_size": 85,
+  "model": "SVM",
+  "features": [
+    "Realistic",
+    "Investigative",
+    "Artistic",
+    "Social",
+    "Enterprising",
+    "Conventional",
+    "Computers and Electronics",
+    "Engineering and Technology",
+    "Biology",
+    "Economics and Accounting",
+    "Education and Training",
+    "Medicine and Dentistry",
+    "Sales and Marketing",
+    "Communications and Media",
+    "Fine Arts",
+    "Mathematics",
+    "Physics",
+    "Chemistry",
+    "Psychology",
+    "Design"
+  ],
+  "original_accuracy": 0.7058823529411765,
+  "rounded_accuracy": 0.8352941176470589,
+  "majority_baseline": 0.24705882352941178,
+  "class_counts": {
+    "Healthcare": 103,
+    "Education and libraries": 62,
+    "Natural and social sciences": 59,
+    "Architecture and engineering": 55,
+    "Business and finance": 46,
+    "Arts, media and sports": 39,
+    "Computing and maths": 36,
+    "Sales": 22
+  }
+}

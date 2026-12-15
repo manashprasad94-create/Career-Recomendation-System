@@ -1,0 +1,21 @@
+{% extends "base.html" %}
+{% block title %}Assessment{% endblock %}
+{% block content %}
+<form class="panel" action="/results" method="post">
+{% if error %}<p role="alert">{{error}}</p>{% endif %}
+<div class="row"><strong id="stage"></strong><span id="count"></span></div>
+<progress max="20" value="0" aria-label="Questions answered"></progress>
+{% for q in questions %}
+<fieldset {% if not loop.first %}hidden{% endif %}>
+<legend><small>{{'How much would you enjoy this activity?' if loop.index0 < 6 else 'How important should this subject be in your work?'}}</small>{{q}}</legend>
+<div class="options">
+{% set idx=loop.index0 %}
+{% for label in ['Not at all','A little','Moderately','Very much','Extremely'] %}
+<label><input type="radio" name="{{idx}}" value="{{loop.index}}"><b>{{loop.index}}</b>{{label}}</label>
+{% endfor %}</div>
+</fieldset>
+{% endfor %}
+<div class="row"><button type="button" class="back">← Back</button><button class="btn" type="button" id="next" disabled>Next →</button></div>
+</form>
+<script src="/static/quiz.js"></script>
+{% endblock %}

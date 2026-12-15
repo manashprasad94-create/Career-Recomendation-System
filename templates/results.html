@@ -1,0 +1,14 @@
+{% extends "base.html" %}
+{% block title %}Your results{% endblock %}
+{% block content %}
+<section class="panel wide">
+<div class="eyebrow">Your recommended field</div>
+<h2>{{field}}</h2>
+<p>The SVM selected this field from eight options. These three roles have the closest ratings within it. Use them as starting points for exploration.</p>
+{% for title,description in jobs %}
+<article><i>0{{loop.index}}</i><div><h3>{{title}}</h3><p>{{description}}</p></div></article>
+{% endfor %}
+<div class="note"><h3>Try this next</h3>{{project}}</div>
+<div class="row actions"><a class="back" href="/assessment">Retake assessment</a><button class="btn" onclick="window.print()">Print / Save PDF</button></div>
+</section>
+{% endblock %}
